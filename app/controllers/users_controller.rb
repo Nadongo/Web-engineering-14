@@ -7,14 +7,15 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.new(user_params)
-    if @user.save
-      log_in(@user)
-      redirect_to user_path(@user.id), notice: 'アカウントを登録しました。'
-    else
-      render :new
-    end
+  @user = User.new(user_params)
+  if @user.save
+    # Use .deliver_later to trigger Active Job/Sidekiq
+    UserMailer.registration_mail(@user).deliver_later
+    redirect_to @user, notice: 'User was successfully created.'
+  else
+    render :new
   end
+end
 
   def show
     @user = User.find(params[:id])
@@ -23,8 +24,8 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation)
-  end
+  params.require(:user).permit(:name, :email, :password, :password_confirmation, :profile_image) # Add :profile_image here
+end
 
   def correct_user
     @user = User.find(params[:id])
