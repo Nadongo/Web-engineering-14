@@ -24,7 +24,7 @@ end
   private
 
   def user_params
-  params.require(:user).permit(:name, :email, :password, :password_confirmation, :profile_image) # Add :profile_image here
+  params.require(:user).permit(:name, :email, :password, :password_confirmation, :profile_image)
 end
 
   def correct_user
