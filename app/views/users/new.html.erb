@@ -1,9 +1,11 @@
 <h1>Sign up</h1>
 
-<%= form_with(model: @user, local: true) do |f| %>
+<%# Added multipart: true to handle file uploads properly %>
+<%= form_with(model: @user, local: true, multipart: true) do |f| %>
   <% if @user.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@user.errors.count, "error") %> prohibited this <%= @user.name %> from being saved:</h2>
+      <%# Changed @user.name to "user" since name is blank on new errors %>
+      <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
 
       <ul>
         <% @user.errors.full_messages.each do |message| %>
@@ -33,8 +35,9 @@
     <%= f.password_field :password_confirmation %>
   </div>
 
-  <div class='field'>
+  <div class="field">
     <%= f.label :profile_image %>
+    <%# Ensure this matches the column name in your controller/model %>
     <%= f.file_field :profile_image %>
   </div>
 
